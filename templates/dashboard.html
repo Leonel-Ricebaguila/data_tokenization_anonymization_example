@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Security Dashboard</h1>
+    <p>Welcome, <strong>{{ current_user.username }}</strong> (Role: <strong>{{ user_role }}</strong>)</p>
+</div>
+
+<div class="card">
+    <h2>Data Classification Statistics</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Records</h3>
+            <div class="value">{{ stats.total }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Public</h3>
+            <div class="value" style="color: var(--public-color);">{{ stats.public_count }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Internal-Only</h3>
+            <div class="value" style="color: var(--internal-color);">{{ stats.internal_count }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Confidential</h3>
+            <div class="value" style="color: var(--confidential-color);">{{ stats.confidential_count }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Restricted</h3>
+            <div class="value" style="color: var(--restricted-color);">{{ stats.restricted_count }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Encrypted Records</h3>
+            <div class="value">{{ stats.encryption_required }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>GDPR Compliance Score</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Overall Score</h3>
+            <div class="value" style="font-size: 3rem;">{{ compliance_score.overall }}%</div>
+        </div>
+        <div class="stat-card">
+            <h3>Encryption Coverage</h3>
+            <div class="value">{{ compliance_score.encryption }}%</div>
+        </div>
+        <div class="stat-card">
+            <h3>Audit Coverage</h3>
+            <div class="value">{{ compliance_score.audit }}%</div>
+        </div>
+    </div>
+    
+    <div class="security-note" style="margin-top: 1rem;">
+        <strong>Compliance Metrics:</strong>
+        <ul>
+            <li>Total Records: {{ compliance_score.total_records }}</li>
+            <li>Encrypted Records: {{ compliance_score.encrypted_records }}</li>
+            <li>Encryption ensures data confidentiality (GDPR Article 32)</li>
+            <li>Audit logs ensure accountability (GDPR Article 30)</li>
+        </ul>
+    </div>
+</div>
+
+{% if recent_logs and user_role == 'auditor' %}
+<div class="card">
+    <h2>Recent Audit Logs (Auditor Only)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Resource</th>
+                <th>User Role</th>
+                <th>GDPR Article</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in recent_logs %}
+            <tr>
+                <td>{{ log.created_at[:19] if log.created_at else 'N/A' }}</td>
+                <td>{{ log.action }}</td>
+                <td>{{ log.resource_type }}:{{ log.resource_id }}</td>
+                <td>{{ log.user_role or 'N/A' }}</td>
+                <td>{{ log.gdpr_article or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        {% if user_role in ['teacher', 'admin', 'auditor'] %}
+            <a href="{{ url_for('list_students') }}" class="btn">View Students</a>
+        {% endif %}
+        <a href="{{ url_for('gdpr_access_request') }}" class="btn">Request My Data (GDPR)</a>
+        {% if user_role == 'auditor' %}
+            <a href="{{ url_for('view_audit_logs') }}" class="btn">View All Audit Logs</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

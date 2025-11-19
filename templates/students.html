@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Students - School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Student Directory</h1>
+    <p>Students are displayed based on your role and data classification access permissions.</p>
+    
+    <div class="security-note">
+        <strong>🔒 Access Control:</strong> 
+        The fields you see are filtered based on:
+        <ul>
+            <li>Your role ({{ user_role }})</li>
+            <li>Data classification level</li>
+            <li>Encryption status</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Students ({{ students|length }})</h2>
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>Tokenized ID</th>
+                <th>Classification</th>
+                <th>Grade Average</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td><code>{{ student.tokenized_id[:20] }}...</code></td>
+                <td>
+                    <span class="classification-badge classification-{{ student.classification }}">
+                        {{ student.classification|upper }}
+                    </span>
+                </td>
+                <td>{{ student.grade_avg or 'N/A' }}</td>
+                <td>
+                    <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn">View Details</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students found or no access granted.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

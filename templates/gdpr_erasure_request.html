@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}GDPR Right to Erasure - School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>GDPR Article 17: Right to Erasure (Right to be Forgotten)</h1>
+    <p><strong>Warning:</strong> This action will anonymize your personal data and deactivate your account.</p>
+    
+    <div class="security-note" style="background-color: #ffebee; border-left-color: #f44336;">
+        <strong>⚠️ Important:</strong>
+        <ul>
+            <li>Your personal data will be anonymized (not deleted, for legal compliance)</li>
+            <li>Your account will be deactivated</li>
+            <li>This action is irreversible</li>
+            <li>Related records will be anonymized (cascade anonymization)</li>
+            <li>This action is logged in the audit trail</li>
+        </ul>
+    </div>
+    
+    <form method="POST" action="{{ url_for('gdpr_erasure_request') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <div class="form-group">
+            <label for="confirm">
+                Type <strong>DELETE</strong> to confirm erasure request:
+            </label>
+            <input type="text" id="confirm" name="confirm" required placeholder="Type DELETE to confirm">
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" required>
+                I understand that this action will anonymize my data and deactivate my account.
+            </label>
+        </div>
+        
+        <button type="submit" class="btn btn-danger">Request Data Erasure</button>
+    </form>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background-color: #e8f5e9; border-radius: 4px;">
+        <h3>GDPR Article 17 Summary</h3>
+        <p>You have the right to obtain the erasure of personal data concerning you without undue delay, and the controller shall have the obligation to erase personal data without undue delay.</p>
+        <p><em>Note: In some cases, data may be anonymized rather than deleted to comply with legal obligations.</em></p>
+    </div>
+</div>
+{% endblock %}
+

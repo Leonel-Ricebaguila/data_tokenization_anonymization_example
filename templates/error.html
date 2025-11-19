@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Error {{ error_code }} - School Platform{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; max-width: 600px; margin: 4rem auto;">
+    <h1 style="font-size: 4rem; color: #e74c3c;">{{ error_code }}</h1>
+    <h2>{{ error_message }}</h2>
+    <p style="margin: 2rem 0;">
+        <a href="{{ url_for('index') }}" class="btn">Return to Home</a>
+    </p>
+    
+    <div class="security-note">
+        <strong>🔒 Security Note:</strong> 
+        Error details are not exposed to prevent information leakage that could aid attackers.
+    </div>
+</div>
+{% endblock %}
+

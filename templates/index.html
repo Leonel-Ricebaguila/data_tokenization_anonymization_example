@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Home - GDPR-Compliant School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>GDPR-Compliant Data Protection Demonstration Platform</h1>
+    <p>Welcome to the educational platform demonstrating advanced data protection techniques, GDPR compliance, and security best practices.</p>
+    
+    <div class="security-note">
+        <strong>🔒 Security Features:</strong>
+        <ul>
+            <li>4-Tier Data Classification System (Public, Internal-Only, Confidential, Restricted)</li>
+            <li>AES-256-GCM Encryption at Rest</li>
+            <li>TLS 1.3 Encryption in Transit</li>
+            <li>Role-Based Access Control (RBAC)</li>
+            <li>Complete Audit Trail (GDPR Article 30)</li>
+            <li>Data Tokenization and Anonymization</li>
+            <li>k-Anonymity for Data Exports</li>
+        </ul>
+    </div>
+    
+    <div class="security-note">
+        <strong>📋 GDPR Compliance Features:</strong>
+        <ul>
+            <li><strong>Article 15 - Right to Access:</strong> Users can export their personal data</li>
+            <li><strong>Article 17 - Right to Erasure:</strong> Users can request data deletion</li>
+            <li><strong>Article 30 - Record Keeping:</strong> Complete audit trail of all data access</li>
+            <li><strong>Data Minimization:</strong> Automatic purging of logs after retention period</li>
+            <li><strong>Consent Management:</strong> Granular consent tracking with cryptographic proof</li>
+        </ul>
+    </div>
+    
+    <h2>Data Classification System</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Public <span class="classification-badge classification-public">Green</span></h3>
+            <p>Course catalogs, published schedules. No restrictions.</p>
+        </div>
+        <div class="stat-card">
+            <h3>Internal-Only <span class="classification-badge classification-internal">Yellow</span></h3>
+            <p>Staff directories, departmental budgets. Staff access only.</p>
+        </div>
+        <div class="stat-card">
+            <h3>Confidential <span class="classification-badge classification-confidential">Orange</span></h3>
+            <p>Student grades, personal contact details. Encrypted, admin+ access.</p>
+        </div>
+        <div class="stat-card">
+            <h3>Restricted <span class="classification-badge classification-restricted">Red</span></h3>
+            <p>Medical records, financial aid data. Highest security, auditor-only.</p>
+        </div>
+    </div>
+    
+    {% if not current_user.is_authenticated %}
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('login') }}" class="btn">Login to Access Platform</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

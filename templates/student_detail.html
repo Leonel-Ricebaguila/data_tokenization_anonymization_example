@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details - School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Student Details</h1>
+    
+    <div class="security-note">
+        <strong>🔒 Classification:</strong> 
+        <span class="classification-badge classification-{{ student.classification }}">
+            {{ student.classification|upper }}
+        </span>
+        - Fields displayed are based on your role and access permissions.
+    </div>
+    
+    <table>
+        <tbody>
+            <tr>
+                <th>Tokenized ID</th>
+                <td><code>{{ student.tokenized_id }}</code></td>
+            </tr>
+            <tr>
+                <th>Classification</th>
+                <td>
+                    <span class="classification-badge classification-{{ student.classification }}">
+                        {{ student.classification|upper }}
+                    </span>
+                </td>
+            </tr>
+            {% if student.grade_avg is not none %}
+            <tr>
+                <th>Grade Average</th>
+                <td>{{ student.grade_avg }}</td>
+            </tr>
+            {% endif %}
+            {% if student.email %}
+            <tr>
+                <th>Email (Tokenized)</th>
+                <td>{{ student.email }}</td>
+            </tr>
+            {% endif %}
+            {% if student.legal_name %}
+            <tr>
+                <th>Legal Name (Decrypted)</th>
+                <td>{{ student.legal_name }}</td>
+            </tr>
+            {% endif %}
+            {% if student.medical_notes %}
+            <tr>
+                <th>Medical Notes (Decrypted)</th>
+                <td>{{ student.medical_notes }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 1rem;">
+        <a href="{{ url_for('list_students') }}" class="btn">Back to Students</a>
+    </div>
+</div>
+{% endblock %}
+

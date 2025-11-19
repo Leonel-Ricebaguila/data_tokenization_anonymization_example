@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}GDPR Right to Access - School Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>GDPR Article 15: Right to Access</h1>
+    <p>Request a copy of your personal data in machine-readable format.</p>
+    
+    <div class="security-note">
+        <strong>📋 What You'll Receive:</strong>
+        <ul>
+            <li>All personal data associated with your account</li>
+            <li>Data classification labels for each field</li>
+            <li>Timestamp of data export</li>
+            <li>JSON format for easy processing</li>
+        </ul>
+        <strong>🔒 Security:</strong> This action is logged in the audit trail for compliance.
+    </div>
+    
+    <form method="POST" action="{{ url_for('gdpr_access_request') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" required>
+                I understand that requesting my data will create an audit log entry.
+            </label>
+        </div>
+        
+        <button type="submit" class="btn">Download My Data (JSON)</button>
+    </form>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background-color: #e8f5e9; border-radius: 4px;">
+        <h3>GDPR Article 15 Summary</h3>
+        <p>You have the right to obtain confirmation as to whether or not personal data concerning you is being processed, and, where that is the case, access to the personal data.</p>
+    </div>
+</div>
+{% endblock %}
+
